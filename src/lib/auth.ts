@@ -3,12 +3,12 @@ import { prismaAdapter } from "better-auth/adapters/prisma";
 import { nextCookies } from "better-auth/next-js";
 import { magicLink } from "better-auth/plugins";
 import { polar, checkout, portal, webhooks } from "@polar-sh/better-auth";
-import { Polar } from "@polar-sh/sdk";
 import { db } from "./db";
 import { isCloud } from "./cloud";
 import { isEmailConfigured, sendEmail } from "./email";
 import { applyCustomerState } from "./billing";
 import { checkoutSlug, getPolarProductId, publicPlans } from "./plans";
+import { createPolarClient } from "./polar";
 
 // Single source of truth for the minimum password length — reused by
 // accept-invite.ts, which creates credentials directly and bypasses
@@ -49,10 +49,10 @@ function polarPlugin() {
     ];
   });
 
-  const client = new Polar({
-    accessToken: process.env.POLAR_ACCESS_TOKEN,
-    server: process.env.POLAR_SERVER === "production" ? "production" : "sandbox",
-  });
+  const client = createPolarClient(
+    process.env.POLAR_ACCESS_TOKEN,
+    process.env.POLAR_SERVER === "production" ? "production" : "sandbox",
+  );
 
   return [
     polar({

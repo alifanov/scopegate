@@ -33,7 +33,37 @@ export default async function InvitePage({
           </p>
         </div>
         {valid ? (
-          <InviteForm token={token} />
+          <>
+            <section className="space-y-2 rounded-lg border p-4 text-sm">
+              <h2 className="font-medium">How to get started</h2>
+              <ol className="list-decimal space-y-1.5 pl-5 text-muted-foreground">
+                <li>
+                  Create your account below, then sign in with the same email
+                  and password.
+                </li>
+                <li>
+                  Click <strong>New Project</strong>. Your project is separate
+                  from everyone else&apos;s.
+                </li>
+                <li>
+                  Open <strong>Connections</strong> and click{" "}
+                  <strong>Connect Service</strong> to add your own accounts,
+                  such as Gmail or Slack.
+                </li>
+                <li>
+                  Open <strong>Endpoints</strong>, click{" "}
+                  <strong>New Endpoint</strong> and choose what your AI agent
+                  is allowed to do.
+                </li>
+                <li>
+                  Open the endpoint and copy the <strong>Quick Connect</strong>{" "}
+                  config into your agent. Keep it private: it contains your
+                  access key.
+                </li>
+              </ol>
+            </section>
+            <InviteForm token={token} />
+          </>
         ) : (
           <Card>
             <CardContent className="space-y-4 pt-6 text-center">

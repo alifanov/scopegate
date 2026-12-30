@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Decode base64/quoted-printable email bodies using the part's declared `charset` (UTF-8 by default) instead of mapping bytes to code points / assuming UTF-8, so non-ASCII mail (e.g. `caf=C3=A9`) no longer arrives as mojibake (`cafÃ©`).
 - Add a DB-less CI-gate build check (`prisma generate && tsc --noEmit`) so TypeScript compile errors fail before Coolify deploys.
 - Enforce image and YouTube video download size limits while streaming response bodies, including responses without `Content-Length`, to avoid excessive memory use.
 - Return a sanitized 503 for unexpected `/api/auth/*` handler failures and record the exception on the active OpenTelemetry span instead of emitting route-level HTTP 500s.

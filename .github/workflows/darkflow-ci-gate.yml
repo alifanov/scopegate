@@ -40,7 +40,13 @@ jobs:
     # Runs on the self-hosted runner (runner-scopegate in the github-runner
     # Coolify service) — no GitHub Actions minutes. timeout-minutes bounds a hang
     # to a fast, visible `failure` instead of a run that sits in `queued` forever.
-    runs-on: [self-hosted, Linux, X64]
+    #
+    # Fork PRs go to a GitHub-hosted runner instead: approving one would
+    # otherwise run a stranger's code on the Coolify box. First-time
+    # contributors still need one manual "Approve and run" — that's the repo's
+    # fork-pr-contributor-approval policy, not this file.
+    # ponytail: an expression, not a second workflow file — one gate, one status.
+    runs-on: ${{ fromJSON(github.event.pull_request.head.repo.fork && '["ubuntu-latest"]' || '["self-hosted","Linux","X64"]') }}
     timeout-minutes: 15
     steps:
       # Checked out by hand instead of actions/checkout — the runner container is
@@ -68,6 +74,8 @@ jobs:
         shell: bash
         run: |
           set -uo pipefail
+          # Baked into the self-hosted image, absent on ubuntu-latest (fork lane).
+          command -v pnpm >/dev/null || corepack enable
           failed=""        # comma list of failed check names
           report=""         # markdown body fragments
 
